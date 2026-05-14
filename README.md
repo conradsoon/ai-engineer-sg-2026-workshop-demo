@@ -6,6 +6,90 @@ Run every command from this folder:
 cd ai-engineer-sg-2026-workshop-demo
 ```
 
+## Presenter Console
+
+Open this README during the demo. Start the servers first, then use the links.
+
+### Quick Clicks
+
+- [Slides + repo](http://bit.ly/4tB6u9k)
+- [Checkpoint 02 main demo UI](http://localhost:3002)
+- [Checkpoint 02 config](http://localhost:3002/api/config)
+- [Checkpoint 03 take-home UI](http://localhost:3003)
+- [Checkpoint 03 recent runs](http://localhost:3003/runs)
+- [Checkpoint 03 config](http://localhost:3003/api/config)
+
+### Terminals To Keep Open
+
+Checkpoint 02 is the main search API provider prospectus demo:
+
+```bash
+pnpm dev:02
+```
+
+Checkpoint 03 is optional for the architecture/take-home walkthrough:
+
+```bash
+pnpm dev:03
+```
+
+Use another terminal for checkpoint 01:
+
+```bash
+pnpm --filter @research-table/01-agent-ladder chatbot
+pnpm --filter @research-table/01-agent-ladder research-text
+pnpm --filter @research-table/01-agent-ladder research-citations
+```
+
+### Demo Flow
+
+| Moment | Open / Run | Point At |
+| --- | --- | --- |
+| Demo first | [Checkpoint 02 UI](http://localhost:3002) | trace, `reason`, highlights, structured prospectus, citations |
+| Checkpoint 1 | terminal ladder commands above | blob text -> search-backed blob text -> cited structured items |
+| Checkpoint 2 | [Checkpoint 02 UI](http://localhost:3002) | `thinking_tool`, `search_tool`, `answer_tool`, Zod-validated prospectus |
+| Checkpoint 3 | [Checkpoint 03 UI](http://localhost:3003) | schema -> candidates -> enrichments -> deterministic final table |
+| Links / CTA | [Slides + repo](http://bit.ly/4tB6u9k) | repo, slides, credits, Exa hiring |
+
+### Demo Lines
+
+```text
+Tool calls make the model more capable. They do not automatically make the product more usable.
+reason explains the move. Citations prove the claim.
+The interesting jump is blob text -> inspectable research state.
+The agent is not the product. The product is the inspectable state around it.
+```
+
+### Fast Health Check
+
+Run before people arrive:
+
+```bash
+pnpm typecheck
+pnpm smoke:snapshot
+pnpm --filter @research-table/01-agent-ladder smoke:live
+pnpm --filter @research-table/02-research-agent-ux smoke:live
+pnpm --filter @research-table/03-fake-websets smoke:live
+```
+
+### Snapshot Fallback
+
+Checkpoint 03 can always return a canned completed run:
+
+```bash
+curl -s -X POST http://localhost:3003/api/run \
+  -H 'content-type: application/json' \
+  -d '{"query":"Find search API providers for AI products that offer web search, content retrieval, and developer-friendly integration.","mode":"snapshot","maxCandidates":3,"maxSearches":2}'
+```
+
+### Cleanup
+
+```bash
+lsof -nP -iTCP:3002 -iTCP:3003 -sTCP:LISTEN
+kill $(lsof -tiTCP:3002 -sTCP:LISTEN) 2>/dev/null || true
+kill $(lsof -tiTCP:3003 -sTCP:LISTEN) 2>/dev/null || true
+```
+
 ## Setup
 
 ```bash
@@ -21,15 +105,6 @@ OPENAI_API_KEY=...
 EXA_API_KEY=...
 MODEL_NAME=gpt-4.1
 ```
-
-## Clickable Demo Links
-
-- [Slides + repo](http://bit.ly/4tB6u9k)
-- [Checkpoint 02 UI](http://localhost:3002)
-- [Checkpoint 02 config](http://localhost:3002/api/config)
-- [Checkpoint 03 UI](http://localhost:3003)
-- [Checkpoint 03 config](http://localhost:3003/api/config)
-- [Checkpoint 03 recent runs](http://localhost:3003/runs)
 
 ## Source Links
 
@@ -81,7 +156,7 @@ pnpm --filter @research-table/01-agent-ladder typecheck
 pnpm --filter @research-table/01-agent-ladder smoke:live
 ```
 
-## Checkpoint 02: Research Agent UX
+## Checkpoint 02: Research Exa Prospectus
 
 ```bash
 pnpm dev:02
@@ -101,7 +176,7 @@ curl -s http://localhost:3002/api/config
 ```bash
 curl -s -X POST http://localhost:3002/api/run \
   -H 'content-type: application/json' \
-  -d '{"query":"Exa","maxItems":3}'
+  -d '{"query":"Research Exa and make a compact company prospectus.","maxItems":3}'
 ```
 
 Run checkpoint 02 on a different port:
@@ -111,7 +186,7 @@ PORT=3012 pnpm dev:02
 open http://localhost:3012
 ```
 
-## Checkpoint 03: Fake Websets
+## Checkpoint 03: General Research Agent w/ Structured Outputs
 
 ```bash
 pnpm dev:03
@@ -133,13 +208,13 @@ curl -s http://localhost:3003/runs
 ```bash
 curl -s -X POST http://localhost:3003/api/run \
   -H 'content-type: application/json' \
-  -d '{"query":"Find LLM observability platforms with self-hosting support and evidence of enterprise usage.","mode":"snapshot","maxCandidates":3,"maxSearches":2}'
+  -d '{"query":"Find search API providers for AI products that offer web search, content retrieval, and developer-friendly integration.","mode":"snapshot","maxCandidates":3,"maxSearches":2}'
 ```
 
 ```bash
 curl -s -X POST http://localhost:3003/api/run \
   -H 'content-type: application/json' \
-  -d '{"query":"Find LLM observability platforms with self-hosting support and evidence of enterprise usage.","mode":"live","maxCandidates":3,"maxSearches":2}'
+  -d '{"query":"Find search API providers for AI products that offer web search, content retrieval, and developer-friendly integration.","mode":"live","maxCandidates":3,"maxSearches":2}'
 ```
 
 Run checkpoint 03 on a different port:
