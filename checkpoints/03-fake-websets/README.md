@@ -1,6 +1,6 @@
-# Checkpoint 3: Scalable Research Agent
+# Checkpoint 3: General Research Agent w/ Structured Outputs
 
-This checkpoint is the coup de grace: the research-agent UX becomes a scalable, Websets-shaped architecture.
+This checkpoint turns the research-agent UX into a scalable, Websets-shaped architecture with structured outputs.
 
 ```text
 Schema Agent      -> GeneratedSchema
@@ -10,7 +10,7 @@ Result Builder    -> ResultRow[]
 Run Page          -> traces + citations + final table + ding
 ```
 
-Key lesson: multi-agent is not the point. Validated product state is the point.
+Key lesson: multi-agent is not the point. Validated structured state is the point.
 
 ## Run
 

@@ -523,7 +523,7 @@ export function renderHome(run?: Run, recentRuns: { run: Run }[] = []): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checkpoint 3 - Run Page And Receipts</title>
+  <title>Checkpoint 3 - General Research Agent w/ Structured Outputs</title>
   <script src="https://unpkg.com/htmx.org@2.0.7"></script>
   <style>${styles()}</style>
 </head>
@@ -532,7 +532,7 @@ export function renderHome(run?: Run, recentRuns: { run: Run }[] = []): string {
   <header>
     <div>
       <p class="eyebrow">Checkpoint 3</p>
-      <h1>Fake Websets</h1>
+      <h1>General Research Agent w/ Structured Outputs</h1>
       <p>Generated schema, candidates, enrichments, traces, citations, and final table.</p>
       <p class="product-link">Want the production-ready version for prospecting flows? <a href="https://websets.exa.ai/">Try Websets</a>.</p>
     </div>

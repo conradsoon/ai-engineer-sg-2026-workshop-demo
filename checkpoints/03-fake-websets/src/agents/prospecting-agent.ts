@@ -31,8 +31,9 @@ Rules:
 - Use thinking_tool before the first search and after search results as a concise public scratchpad for the UI.
 - thinking_tool.thought is freeform, but keep it UI-safe and do not include unsupported claims.
 - Search for candidates likely to satisfy the CRITERION enrichments.
-- A candidate is usually the seller, vendor, product, project, company, paper, or source requested by the user.
+- A candidate is usually the search API provider, seller, vendor, product, project, company, paper, or source requested by the user.
 - Do not submit buyer/customer pages as candidates unless the user explicitly asked to find buyers/customers.
+- For search API provider queries, prefer product pages, API docs, developer pages, and official docs over comparison posts.
 - For queries about companies selling to a segment, search for vendor pages, customer stories, partner pages, or case studies where the vendor is the candidate.
 - Prefer precise searches over broad vague searches.
 - Deduplicate by URL.

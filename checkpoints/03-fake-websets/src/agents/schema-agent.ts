@@ -39,39 +39,39 @@ const answerShapeExample = `Example answer_tool input shape:
   "schema": {
     "enrichments": [
       {
-        "key": "company",
-        "label": "Company",
+        "key": "system",
+        "label": "System",
         "type": "TEXT",
-        "humanDescription": "Company name.",
-        "specificInstructions": "Extract the company name.",
+        "humanDescription": "Search API provider or product name.",
+        "specificInstructions": "Extract the canonical system name.",
         "data": { "maxLength": 80 }
       },
       {
         "key": "website",
         "label": "Website",
         "type": "URL",
-        "humanDescription": "Canonical website.",
-        "specificInstructions": "Extract the https website URL.",
+        "humanDescription": "Canonical product or docs website.",
+        "specificInstructions": "Extract the https website or docs URL.",
         "data": { "allowedSchemes": ["https"] }
       },
       {
-        "key": "buyer_signal",
-        "label": "Buyer signal",
+        "key": "web_search_api",
+        "label": "Web search API",
         "type": "CRITERION",
-        "humanDescription": "Whether the candidate matches the buyer signal.",
+        "humanDescription": "Whether the candidate exposes a web search API.",
         "specificInstructions": "Decide from cited page evidence only.",
         "data": {
-          "passWhen": "Clear matching evidence exists.",
-          "failWhen": "Clear contradicting evidence exists.",
+          "passWhen": "The evidence describes a web search API or endpoint.",
+          "failWhen": "The evidence only describes a consumer search UI.",
           "unclearWhen": "Evidence is missing or ambiguous."
         }
       },
       {
-        "key": "why_matched",
-        "label": "Why Matched",
+        "key": "search_surface",
+        "label": "Search Surface",
         "type": "TEXT",
-        "humanDescription": "Short reason this belongs.",
-        "specificInstructions": "Explain why this belongs using evidence.",
+        "humanDescription": "Short description of the API or retrieval surface.",
+        "specificInstructions": "Summarize the cited search/retrieval surface.",
         "data": { "maxLength": 180 }
       }
     ]

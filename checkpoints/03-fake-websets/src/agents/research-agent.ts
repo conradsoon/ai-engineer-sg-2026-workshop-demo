@@ -48,22 +48,22 @@ Rules:
 const answerShapeExample = `Example EnrichmentDraft shapes:
 [
   {
-    "key": "buyer_signal",
-    "label": "Buyer signal",
+    "key": "web_search_api",
+    "label": "Web search API",
     "type": "CRITERION",
     "data": { "type": "CRITERION", "decision": "YES" },
-    "reasoning": "The supplied highlight explicitly mentions the buyer segment.",
+    "reasoning": "The supplied highlight explicitly mentions a web search API.",
     "confidence": "high",
-    "citations": [{ "url": "https://example.com/", "title": "Example", "quote": "buyer evidence" }]
+    "citations": [{ "url": "https://example.com/", "title": "Example Search", "quote": "web search API" }]
   },
   {
-    "key": "company",
-    "label": "Company",
+    "key": "system",
+    "label": "System",
     "type": "TEXT",
-    "data": { "type": "TEXT", "value": "Example Co" },
-    "reasoning": "The candidate title gives the company name.",
+    "data": { "type": "TEXT", "value": "Example Search" },
+    "reasoning": "The candidate title gives the system name.",
     "confidence": "high",
-    "citations": [{ "url": "https://example.com/", "title": "Example" }]
+    "citations": [{ "url": "https://example.com/", "title": "Example Search" }]
   }
 ]`;
 
