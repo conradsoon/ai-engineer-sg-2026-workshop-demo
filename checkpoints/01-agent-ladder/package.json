@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "DEMO_STEP=research-citations tsx src/agent-ladder.ts",
+    "exa-js": "tsx src/00-exa-js.ts",
     "chatbot": "tsx src/01-chatbot.ts",
     "research-text": "tsx src/02-research-agent-text.ts",
     "research-citations": "tsx src/03-research-agent-citations.ts",

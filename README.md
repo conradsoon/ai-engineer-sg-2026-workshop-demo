@@ -36,6 +36,7 @@ pnpm dev:03
 Use another terminal for checkpoint 01:
 
 ```bash
+pnpm --filter @research-table/01-agent-ladder exa-js
 pnpm --filter @research-table/01-agent-ladder chatbot
 pnpm --filter @research-table/01-agent-ladder research-text
 pnpm --filter @research-table/01-agent-ladder research-citations
@@ -46,7 +47,7 @@ pnpm --filter @research-table/01-agent-ladder research-citations
 | Moment | Open / Run | Point At |
 | --- | --- | --- |
 | Demo first | [Checkpoint 02 UI](http://localhost:3002) | trace, `reason`, highlights, structured prospectus, citations |
-| Checkpoint 1 | terminal ladder commands above | blob text -> search-backed blob text -> cited structured items |
+| Checkpoint 1 | terminal ladder commands above | raw Exa highlights -> blob text -> search-backed blob text -> cited structured items |
 | Checkpoint 2 | [Checkpoint 02 UI](http://localhost:3002) | `thinking_tool`, `search_tool`, `answer_tool`, Zod-validated prospectus |
 | Checkpoint 3 | [Checkpoint 03 UI](http://localhost:3003) | schema -> candidates -> enrichments -> deterministic final table |
 | Links / CTA | [Slides + repo](http://bit.ly/4tB6u9k) | repo, slides, credits, Exa hiring |
@@ -108,6 +109,7 @@ MODEL_NAME=gpt-4.1
 
 ## Source Links
 
+- [Checkpoint 01 raw Exa SDK search](checkpoints/01-agent-ladder/src/00-exa-js.ts)
 - [Checkpoint 01 chatbot](checkpoints/01-agent-ladder/src/01-chatbot.ts)
 - [Checkpoint 01 research text agent](checkpoints/01-agent-ladder/src/02-research-agent-text.ts)
 - [Checkpoint 01 cited research agent](checkpoints/01-agent-ladder/src/03-research-agent-citations.ts)
@@ -145,6 +147,7 @@ pnpm dev:01
 ```
 
 ```bash
+pnpm --filter @research-table/01-agent-ladder exa-js
 pnpm --filter @research-table/01-agent-ladder chatbot
 pnpm --filter @research-table/01-agent-ladder research-text
 pnpm --filter @research-table/01-agent-ladder research-citations

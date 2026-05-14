@@ -3,6 +3,7 @@
 The only real live-coding section. Each step lives in its own file:
 
 ```text
+src/00-exa-js.ts                  -> exa.search(...) -> highlighted web results
 src/01-chatbot.ts                  -> model call -> blob text
 src/02-research-agent-text.ts      -> search_tool -> researched blob text
 src/03-research-agent-citations.ts -> search_tool -> answer_tool({ items }) -> structured cited items
@@ -22,6 +23,7 @@ pnpm dev
 Useful stage commands:
 
 ```bash
+pnpm exa-js
 pnpm chatbot
 pnpm research-text
 pnpm research-citations
