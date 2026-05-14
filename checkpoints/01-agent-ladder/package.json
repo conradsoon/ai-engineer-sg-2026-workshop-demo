@@ -1,0 +1,14 @@
+{
+  "name": "@research-table/01-agent-ladder",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "DEMO_STEP=research-citations tsx src/agent-ladder.ts",
+    "chatbot": "tsx src/01-chatbot.ts",
+    "research-text": "tsx src/02-research-agent-text.ts",
+    "research-citations": "tsx src/03-research-agent-citations.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke:live": "tsx src/smoke.ts"
+  }
+}

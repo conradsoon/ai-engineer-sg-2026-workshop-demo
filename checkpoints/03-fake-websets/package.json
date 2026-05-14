@@ -1,0 +1,12 @@
+{
+  "name": "@research-table/03-fake-websets",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke:snapshot": "SNAPSHOT_MODE=true tsx src/smoke.ts",
+    "smoke:live": "tsx src/smoke-live.ts"
+  }
+}

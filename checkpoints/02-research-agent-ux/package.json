@@ -1,0 +1,11 @@
+{
+  "name": "@research-table/02-research-agent-ux",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/product-server.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke:live": "tsx src/product-smoke.ts"
+  }
+}
