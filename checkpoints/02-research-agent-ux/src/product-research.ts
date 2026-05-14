@@ -28,7 +28,7 @@ dotenv.config({ path: path.join(workshopRoot, ".env"), quiet: true, override: tr
 dotenv.config({ path: path.join(checkpointRoot, ".env"), quiet: true, override: true });
 dotenv.config({ quiet: true });
 
-export const defaultProductQuery = "Research Langfuse and make a compact company prospectus.";
+export const defaultProductQuery = "Research Exa and make a compact company prospectus.";
 const highlightedSearchResults = 10;
 const maxHighlightCharacters = 420;
 
@@ -145,9 +145,9 @@ async function searchWeb(input: SearchToolInput, limit: number): Promise<SearchR
 
 const systemPrompt = `## GUIDANCE
 
-You are a company research agent that writes a compact prospectus.
+You are a company research agent that writes a compact prospectus for search API providers.
 
-Given one company or product, search the web with Exa and produce a sourced company prospectus.
+Given one search API provider or product, search the web with Exa and produce a sourced company prospectus.
 
 Rules:
 - Search before answering.
@@ -208,9 +208,9 @@ Return at most:
 Each search_tool call returns up to ${highlightedSearchResults} highlighted results. Use returned highlights as the evidence base.
 
 Suggested search loop:
-1. Company overview and industry.
-2. Main products, docs, and core technologies.
-3. Users, customers, case studies, and news/articles.
+1. Company overview, category, and industry.
+2. Search APIs, docs, main products, and core technologies.
+3. Users, customers, use cases, and news/articles.
 
 Read the request, call tools, observe highlighted evidence, then commit typed output through answer_tool({ prospectus }).`;
 }
@@ -224,7 +224,7 @@ export async function runProductResearchOnRun(
 
   appendTrace(run, {
     type: "agent_started",
-    message: "Started one-loop company prospectus agent.",
+    message: "Started one-loop search API provider prospectus agent.",
   });
 
   try {
@@ -348,7 +348,7 @@ export async function runProductResearchOnRun(
     });
 
     if (!committed) {
-      throw new Error("Research agent did not commit a prospectus.");
+      throw new Error("Research agent did not commit a search API provider prospectus.");
     }
 
     run.answer = committed;
@@ -356,7 +356,7 @@ export async function runProductResearchOnRun(
     run.updatedAt = now();
     appendTrace(run, {
       type: "agent_completed",
-      message: "Company prospectus agent completed.",
+      message: "Search API provider prospectus agent completed.",
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown research error.";

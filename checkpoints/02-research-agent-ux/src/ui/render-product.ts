@@ -352,7 +352,7 @@ export function renderHome(): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checkpoint 2 - UX of a Research Agent</title>
+  <title>Checkpoint 2 - Exa Company Prospectus</title>
   <script src="https://unpkg.com/htmx.org@2.0.7"></script>
   <style>${styles()}</style>
 </head>
@@ -360,8 +360,8 @@ export function renderHome(): string {
 <main>
   <header>
     <p class="eyebrow">Checkpoint 2</p>
-    <h1>UX of a Research Agent</h1>
-    <p>One research agent observes the web, shows its tool trace, then commits a cited company prospectus.</p>
+    <h1>Research Exa Prospectus</h1>
+    <p>One research agent searches with Exa, shows its tool trace, then commits a cited company prospectus for a search API provider.</p>
   </header>
   <form class="bar" action="/api/run" method="post" data-run-form hx-post="/api/run" hx-target="#run" hx-swap="innerHTML show:none">
     <input name="query" value="${escapeHtml(defaultProductQuery)}" />

@@ -1,15 +1,15 @@
-# Checkpoint 2: UX of a Research Agent
+# Checkpoint 2: Research Exa Prospectus
 
-This checkpoint turns structured research-agent output into an inspectable frontend:
+This checkpoint researches Exa and turns structured research-agent output into an inspectable frontend:
 
 ```text
 query -> thinking_tool({ stage, note })
       -> search_tool({ query, reason })
       -> answer_tool({ prospectus })
-      -> trace + company prospectus + products + core technologies + citations
+      -> trace + compact company prospectus + products + core technologies + citations
 ```
 
-Key lesson: trace explains the run, citations prove facts, and structured state makes the result renderable.
+Key lesson: trace explains the run, citations prove facts, and structured state makes a search API provider prospectus renderable.
 
 ## Run
 
