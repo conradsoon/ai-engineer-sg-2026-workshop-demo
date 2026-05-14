@@ -14,7 +14,7 @@ dotenv.config({ path: path.join(checkpointRoot, ".env"), quiet: true, override: 
 dotenv.config({ quiet: true });
 
 export const defaultQuery =
-  "Find LLM observability platforms with self-hosting support and evidence of enterprise usage.";
+  "Find me good search APIs that I can use for agents";
 
 export const CitationSchema = z.object({
   url: z.string().url(),
