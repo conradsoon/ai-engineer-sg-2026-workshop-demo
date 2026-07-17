@@ -14,7 +14,7 @@ dotenv.config({ path: path.join(checkpointRoot, ".env"), quiet: true, override: 
 dotenv.config({ quiet: true });
 
 export const defaultQuery =
-  "Find me good search APIs that I can use for agents";
+  "regarding ai models, what are all the frontier models are relevant now in 2026? do not hallucinate.";
 
 export const CitationSchema = z.object({
   url: z.string().url(),
