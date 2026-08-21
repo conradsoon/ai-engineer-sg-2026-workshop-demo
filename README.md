@@ -1,3 +1,5 @@
+
+
 # Research Table Workshop
 
 Run every command from this folder:
@@ -16,7 +18,7 @@ Open this README during the demo. Start the servers first, then use the links.
 - [Checkpoint 02 main demo UI](http://localhost:3002)
 - [Checkpoint 02 config](http://localhost:3002/api/config)
 - [Checkpoint 03 take-home UI](http://localhost:3003)
-- [Checkpoint 03 recent runs](http://localhost:3003/runs)
+- [Checkpoint 03 recent runs JSON](http://localhost:3003/runs)
 - [Checkpoint 03 config](http://localhost:3003/api/config)
 
 ### Terminals To Keep Open
